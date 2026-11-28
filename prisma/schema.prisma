@@ -1,0 +1,55 @@
+// Prisma schema untuk Sawit Tracker
+// Database: Postgres via Supabase
+// - DATABASE_URL -> pooled connection (pgbouncer), dipakai di runtime (serverless)
+// - DIRECT_URL   -> direct connection, dipakai Prisma CLI untuk migration
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+
+  @@map("users")
+}
+
+// Satu baris pencatatan hasil panen kelapa sawit.
+// kualitasBuah disimpan sebagai String (bukan enum) — nilai valid dijaga di
+// application layer (lihat lib/validation/kualitas-buah.ts):
+// "mentah" | "kurang_matang" | "matang" | "terlalu_matang" | "cangkang_kosong"
+model ProductionRecord {
+  id             String    @id @default(cuid())
+  tanggal        DateTime // tanggal & waktu panen
+  blok           String // blok/afdeling kebun
+  pemanen        String // nama pemanen
+  mandor         String // nama mandor
+  jumlahTbs      Int // jumlah Tandan Buah Segar
+  jumlahJanjang  Int
+  beratTotalKg   Float
+  brondolanKg    Float     @default(0)
+  bjrKg          Float // Berat Janjang Rata-rata = beratTotalKg / jumlahJanjang, dihitung di server
+  kualitasBuah   String
+  nomorKendaraan String?
+  tujuanTph      String? // tujuan TPH / PKS
+  waktuTiba      DateTime?
+  pks            String? // nama Pabrik Kelapa Sawit tujuan
+  keraniPanen    String?
+  catatan        String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@map("pencatatan_panen")
+  @@index([tanggal])
+  @@index([blok])
+}
