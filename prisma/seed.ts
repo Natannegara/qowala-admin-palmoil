@@ -115,14 +115,154 @@ async function main() {
     },
   ];
 
-  for (const r of sampleRecords) {
-    const bjrKg = r.beratTotalKg / r.jumlahJanjang;
-    await prisma.productionRecord.create({
-      data: { ...r, bjrKg },
-    });
+  const jumlahProduksi = await prisma.productionRecord.count();
+  if (jumlahProduksi === 0) {
+    for (const r of sampleRecords) {
+      const bjrKg = r.beratTotalKg / r.jumlahJanjang;
+      await prisma.productionRecord.create({
+        data: { ...r, bjrKg },
+      });
+    }
+    console.log(`${sampleRecords.length} contoh pencatatan produksi dibuat.`);
+  } else {
+    console.log("Data pencatatan produksi sudah ada, lewati seed.");
   }
 
-  console.log(`${sampleRecords.length} contoh pencatatan produksi dibuat.`);
+  const jumlahBuyer = await prisma.buyer.count();
+  if (jumlahBuyer > 0) {
+    console.log("Data PKS (Buyer) sudah ada, lewati seed PKS & pengiriman & tugas.");
+    return;
+  }
+
+  const buyerSentosa = await prisma.buyer.create({
+    data: {
+      nama: "PKS Sentosa Abadi",
+      alamat: "Jl. Lintas Sumatera KM 12, Kec. Tapung",
+      kontakPerson: "Hendra Gunawan",
+      telepon: "0761-123456",
+      email: "procurement@sentosa-abadi.co.id",
+      catatan: "Jadwal timbang pagi mulai 07.00.",
+    },
+  });
+  const buyerMakmur = await prisma.buyer.create({
+    data: {
+      nama: "PKS Makmur Jaya",
+      alamat: "Jl. Raya Perkebunan No. 45",
+      kontakPerson: "Siti Aminah",
+      telepon: "0761-987654",
+      email: "siti.aminah@makmurjaya.id",
+      catatan: null,
+    },
+  });
+  const buyerTani = await prisma.buyer.create({
+    data: {
+      nama: "PKS Tani Sejahtera",
+      alamat: "Jl. Poros Desa Sukamaju",
+      kontakPerson: "Rudi Hartono",
+      telepon: "0812-3456789",
+      email: null,
+      catatan: "Minta konfirmasi H-1 sebelum kirim.",
+    },
+  });
+
+  console.log("3 contoh PKS (Buyer) dibuat.");
+
+  const samplePengiriman = [
+    {
+      buyerId: buyerSentosa.id,
+      tanggalKirim: daysAgo(4, 10, 0),
+      beratKg: 2100.0,
+      status: "selesai",
+      nomorSuratJalan: "SJ-0001",
+      catatan: null,
+    },
+    {
+      buyerId: buyerMakmur.id,
+      tanggalKirim: daysAgo(3, 9, 30),
+      beratKg: 1750.0,
+      status: "selesai",
+      nomorSuratJalan: "SJ-0002",
+      catatan: null,
+    },
+    {
+      buyerId: buyerSentosa.id,
+      tanggalKirim: daysAgo(2, 11, 15),
+      beratKg: 1980.0,
+      status: "diterima_ditimbang",
+      nomorSuratJalan: "SJ-0003",
+      catatan: "Menunggu hasil timbang final.",
+    },
+    {
+      buyerId: buyerTani.id,
+      tanggalKirim: daysAgo(1, 8, 45),
+      beratKg: 1420.0,
+      status: "dikirim",
+      nomorSuratJalan: "SJ-0004",
+      catatan: null,
+    },
+    {
+      buyerId: buyerMakmur.id,
+      tanggalKirim: daysAgo(0, 7, 30),
+      beratKg: 2250.0,
+      status: "terjadwal",
+      nomorSuratJalan: null,
+      catatan: "Rencana berangkat siang.",
+    },
+    {
+      buyerId: buyerTani.id,
+      tanggalKirim: daysAgo(0, 13, 0),
+      beratKg: 1600.0,
+      status: "terjadwal",
+      nomorSuratJalan: null,
+      catatan: null,
+    },
+  ];
+
+  for (const p of samplePengiriman) {
+    await prisma.pengiriman.create({ data: p });
+  }
+
+  console.log(`${samplePengiriman.length} contoh pengiriman PKS dibuat.`);
+
+  function daysFromNow(n: number): Date {
+    const d = new Date(today);
+    d.setDate(d.getDate() + n);
+    d.setHours(9, 0, 0, 0);
+    return d;
+  }
+
+  const sampleTasks = [
+    {
+      judul: "Cek jadwal timbang PKS Sentosa Abadi",
+      deskripsi: "Konfirmasi ulang jadwal timbang minggu ini.",
+      dueDate: daysFromNow(1),
+      status: "belum_selesai",
+    },
+    {
+      judul: "Siapkan truk angkut untuk Blok C1",
+      deskripsi: null,
+      dueDate: daysFromNow(2),
+      status: "belum_selesai",
+    },
+    {
+      judul: "Rekap hasil panen mingguan",
+      deskripsi: "Rekap untuk laporan ke pemilik kebun.",
+      dueDate: daysFromNow(5),
+      status: "belum_selesai",
+    },
+    {
+      judul: "Servis rutin alat angkut",
+      deskripsi: "Sudah dilakukan minggu lalu.",
+      dueDate: daysAgo(6, 9, 0),
+      status: "selesai",
+    },
+  ];
+
+  for (const t of sampleTasks) {
+    await prisma.task.create({ data: t });
+  }
+
+  console.log(`${sampleTasks.length} contoh tugas dibuat.`);
 }
 
 main()

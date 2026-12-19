@@ -53,3 +53,50 @@ model ProductionRecord {
   @@index([tanggal])
   @@index([blok])
 }
+
+model Buyer {
+  id           String       @id @default(cuid())
+  nama         String // nama PKS
+  alamat       String?
+  kontakPerson String?
+  telepon      String?
+  email        String?
+  catatan      String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  pengiriman   Pengiriman[]
+
+  @@map("pks_pembeli")
+}
+
+// status: "terjadwal" | "dikirim" | "diterima_ditimbang" | "selesai"
+model Pengiriman {
+  id              String   @id @default(cuid())
+  buyerId         String
+  buyer           Buyer    @relation(fields: [buyerId], references: [id])
+  tanggalKirim    DateTime
+  beratKg         Float
+  status          String   @default("terjadwal")
+  nomorSuratJalan String?
+  catatan         String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("pengiriman_pks")
+  @@index([buyerId])
+  @@index([status])
+  @@index([tanggalKirim])
+}
+
+// status: "belum_selesai" | "selesai"
+model Task {
+  id        String    @id @default(cuid())
+  judul     String
+  deskripsi String?
+  dueDate   DateTime?
+  status    String    @default("belum_selesai")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@map("tugas")
+}
