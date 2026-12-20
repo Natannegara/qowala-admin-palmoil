@@ -86,10 +86,10 @@ export default async function DashboardPage() {
 
       {/* Ringkasan KPI ala panel Grafana + tren di sampingnya */}
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[400px_1fr]">
-        <section className="overflow-hidden rounded-lg bg-slate-700">
-          <div className="grid grid-cols-2 gap-px bg-slate-700">
-            <div className="col-span-2 bg-slate-800 px-3 pb-1 pt-2">
-              <span className="text-[11px] font-medium uppercase tracking-wide text-slate-300">
+        <section className="overflow-hidden rounded-lg border border-gray-200 bg-gray-200">
+          <div className="grid grid-cols-2 gap-px bg-gray-200">
+            <div className="col-span-2 bg-white px-3 pb-1 pt-2">
+              <span className="text-[11px] font-medium uppercase tracking-wide text-gray-500">
                 Ringkasan Bulan Ini
               </span>
             </div>
@@ -126,11 +126,11 @@ export default async function DashboardPage() {
               caption="pembeli terdaftar"
             />
 
-            <div className="col-span-2 border-t border-slate-700/60 bg-slate-800 px-3 pb-1 pt-3">
-              <span className="text-[11px] font-medium uppercase tracking-wide text-slate-300">
+            <div className="col-span-2 border-t border-gray-200 bg-white px-3 pb-1 pt-3">
+              <span className="text-[11px] font-medium uppercase tracking-wide text-gray-500">
                 Status Pengiriman
               </span>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-gray-400">
                 {" "}
                 · seluruh waktu
               </span>
@@ -147,19 +147,19 @@ export default async function DashboardPage() {
         </section>
 
         <div className="space-y-4">
-          <section className="rounded-lg bg-slate-800 p-3">
-            <h2 className="mb-2 text-sm font-semibold text-slate-100">
+          <section className="rounded-lg border border-gray-200 bg-white p-3">
+            <h2 className="mb-2 text-sm font-semibold text-gray-900">
               Tren Produksi (6 Bulan Terakhir)
             </h2>
             <TrenProduksiChart data={trenProduksi} />
           </section>
 
-          <section className="rounded-lg bg-slate-800 p-3">
-            <h2 className="mb-2 text-sm font-semibold text-slate-100">
+          <section className="rounded-lg border border-gray-200 bg-white p-3">
+            <h2 className="mb-2 text-sm font-semibold text-gray-900">
               Distribusi Kualitas Buah
             </h2>
             {Object.keys(distribusiKualitas).length === 0 ? (
-              <p className="py-10 text-center text-sm text-slate-400">
+              <p className="py-10 text-center text-sm text-gray-400">
                 Belum ada data produksi.
               </p>
             ) : (
@@ -171,13 +171,13 @@ export default async function DashboardPage() {
 
       {/* Produksi per blok, tugas mendatang & aktivitas terbaru */}
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-3">
-        <section className="flex flex-col rounded-lg bg-slate-800 p-3">
-          <h2 className="mb-2 text-sm font-semibold text-slate-100">
+        <section className="flex flex-col rounded-lg border border-gray-200 bg-white p-3">
+          <h2 className="mb-2 text-sm font-semibold text-gray-900">
             Produksi per Blok
           </h2>
-          <div className="flex-1 divide-y divide-slate-700 overflow-y-auto text-sm">
+          <div className="flex-1 divide-y divide-gray-100 overflow-y-auto text-sm">
             {totalPerBlok.length === 0 && (
-              <p className="py-4 text-center text-slate-400">
+              <p className="py-4 text-center text-gray-400">
                 Belum ada data produksi.
               </p>
             )}
@@ -186,8 +186,8 @@ export default async function DashboardPage() {
                 key={b.blok}
                 className="flex items-center justify-between py-1.5"
               >
-                <span className="text-slate-300">{b.blok}</span>
-                <span className="font-medium tabular-nums text-emerald-400">
+                <span className="text-gray-700">{b.blok}</span>
+                <span className="font-medium tabular-nums text-gray-900">
                   {formatKg(b.totalKg)}
                 </span>
               </div>
@@ -195,20 +195,20 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        <section className="flex flex-col rounded-lg bg-slate-800 p-3">
-          <h2 className="mb-2 text-sm font-semibold text-slate-100">
+        <section className="flex flex-col rounded-lg border border-gray-200 bg-white p-3">
+          <h2 className="mb-2 text-sm font-semibold text-gray-900">
             Tugas Mendatang
           </h2>
-          <div className="flex-1 divide-y divide-slate-700 overflow-y-auto text-sm">
+          <div className="flex-1 divide-y divide-gray-100 overflow-y-auto text-sm">
             {tugasMendatang.length === 0 && (
-              <p className="py-4 text-center text-slate-400">
+              <p className="py-4 text-center text-gray-400">
                 Tidak ada tugas yang mendatang.
               </p>
             )}
             {tugasMendatang.map((t) => (
               <div key={t.id} className="py-1.5">
-                <div className="font-medium text-slate-100">{t.judul}</div>
-                <div className="text-xs text-slate-400">
+                <div className="font-medium text-gray-900">{t.judul}</div>
+                <div className="text-xs text-gray-500">
                   {t.dueDate
                     ? new Intl.DateTimeFormat("id-ID", {
                         dateStyle: "medium",
@@ -220,20 +220,20 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        <section className="flex flex-col rounded-lg bg-slate-800 p-3">
-          <h2 className="mb-2 text-sm font-semibold text-slate-100">
+        <section className="flex flex-col rounded-lg border border-gray-200 bg-white p-3">
+          <h2 className="mb-2 text-sm font-semibold text-gray-900">
             Aktivitas Terbaru
           </h2>
           <ul className="flex-1 space-y-1.5 overflow-y-auto text-sm">
             {aktivitas.length === 0 && (
-              <li className="py-4 text-center text-slate-400">
+              <li className="py-4 text-center text-gray-400">
                 Belum ada aktivitas.
               </li>
             )}
             {aktivitas.map((a) => (
               <li key={a.id} className="flex justify-between gap-3">
-                <span className="truncate text-slate-300">{a.teks}</span>
-                <span className="whitespace-nowrap text-xs text-slate-500">
+                <span className="truncate text-gray-700">{a.teks}</span>
+                <span className="whitespace-nowrap text-xs text-gray-400">
                   {formatTanggalSingkat(a.tanggal)}
                 </span>
               </li>
@@ -246,10 +246,10 @@ export default async function DashboardPage() {
 }
 
 const PIPELINE_ACCENT_CLASS: Record<PengirimanStatus, string> = {
-  terjadwal: "bg-slate-400",
-  dikirim: "bg-blue-400",
-  diterima_ditimbang: "bg-amber-400",
-  selesai: "bg-emerald-400",
+  terjadwal: "bg-gray-300",
+  dikirim: "bg-blue-500",
+  diterima_ditimbang: "bg-amber-500",
+  selesai: "bg-green-600",
 };
 
 function KpiStatCell({
@@ -269,31 +269,31 @@ function KpiStatCell({
 }) {
   const isEmpty = value === null;
   return (
-    <div className="flex min-h-[84px] flex-col justify-center bg-slate-800 p-3">
-      <div className="text-[11px] text-slate-300">{label}</div>
+    <div className="flex min-h-[84px] flex-col justify-center bg-white p-3">
+      <div className="text-[11px] text-gray-500">{label}</div>
       <div
         className={
           isEmpty
-            ? "mt-1 text-xl font-bold text-slate-500 lg:text-2xl"
-            : "mt-1 text-xl font-bold tabular-nums text-emerald-400 lg:text-2xl"
+            ? "mt-1 text-xl font-bold text-gray-300 lg:text-2xl"
+            : "mt-1 text-xl font-bold tabular-nums text-gray-900 lg:text-2xl"
         }
       >
         {isEmpty ? "—" : value}
         {!isEmpty && unit && (
-          <span className="ml-1 text-sm font-medium text-slate-400">
+          <span className="ml-1 text-sm font-medium text-gray-400">
             {unit}
           </span>
         )}
       </div>
       {isEmpty ? (
-        <div className="mt-0.5 text-[11px] text-slate-500">
+        <div className="mt-0.5 text-[11px] text-gray-400">
           {emptyCaption ?? "Belum ada data bulan ini"}
         </div>
       ) : sparkline ? (
         <Sparkline values={sparkline} />
       ) : (
         caption && (
-          <div className="mt-0.5 text-[11px] text-slate-400">{caption}</div>
+          <div className="mt-0.5 text-[11px] text-gray-400">{caption}</div>
         )
       )}
     </div>
@@ -315,7 +315,7 @@ function Sparkline({ values }: { values: number[] }) {
   return (
     <svg
       viewBox="0 0 100 24"
-      className="mt-1 h-5 w-20 text-emerald-400/70"
+      className="mt-1 h-5 w-20 text-green-600/70"
       preserveAspectRatio="none"
     >
       <polyline fill="none" stroke="currentColor" strokeWidth="2" points={points} />
@@ -333,12 +333,12 @@ function PipelineStatCell({
   accentClassName: string;
 }) {
   return (
-    <div className="min-h-[72px] bg-slate-800 p-3">
+    <div className="min-h-[72px] bg-white p-3">
       <div className={`mb-2 h-0.5 w-8 rounded-full ${accentClassName}`} />
-      <div className="text-xl font-bold tabular-nums text-emerald-400 lg:text-2xl">
+      <div className="text-xl font-bold tabular-nums text-gray-900 lg:text-2xl">
         {value}
       </div>
-      <div className="mt-0.5 text-[11px] text-slate-300">{label}</div>
+      <div className="mt-0.5 text-[11px] text-gray-500">{label}</div>
     </div>
   );
 }

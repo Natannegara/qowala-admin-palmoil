@@ -61,14 +61,14 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`flex shrink-0 flex-col border-r border-gray-200 bg-white transition-all ${
+      className={`flex shrink-0 flex-col border-r border-slate-700 bg-slate-800 transition-all ${
         collapsed ? "w-16" : "w-56"
       }`}
     >
       <button
         type="button"
         onClick={() => setCollapsed((c) => !c)}
-        className="flex items-center justify-center border-b border-gray-200 py-3 text-gray-500 hover:bg-gray-50"
+        className="flex items-center justify-center border-b border-slate-700 py-3 text-slate-400 hover:bg-slate-700/60"
         title={collapsed ? "Perluas menu" : "Ciutkan menu"}
       >
         <svg
@@ -96,8 +96,8 @@ export default function Sidebar() {
               title={collapsed ? item.label : undefined}
               className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition ${
                 active
-                  ? "bg-green-50 text-green-700"
-                  : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                  ? "bg-slate-700 text-emerald-400"
+                  : "text-slate-400 hover:bg-slate-700/60 hover:text-slate-100"
               }`}
             >
               <svg

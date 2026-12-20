@@ -25,29 +25,16 @@ export default function KualitasBuahChart({
   return (
     <ResponsiveContainer width="100%" height={160}>
       <BarChart data={chartData} layout="vertical">
-        <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-        <XAxis
-          type="number"
-          tick={{ fontSize: 12, fill: "#94a3b8" }}
-          allowDecimals={false}
-        />
+        <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+        <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} />
         <YAxis
           type="category"
           dataKey="label"
           width={110}
-          tick={{ fontSize: 12, fill: "#94a3b8" }}
+          tick={{ fontSize: 12 }}
         />
-        <Tooltip
-          contentStyle={{
-            backgroundColor: "#1e293b",
-            border: "1px solid #334155",
-            borderRadius: 6,
-          }}
-          labelStyle={{ color: "#e2e8f0" }}
-          itemStyle={{ color: "#fbbf24" }}
-          formatter={(value) => [`${Number(value)} record`, "Jumlah"]}
-        />
-        <Bar dataKey="jumlah" fill="#fbbf24" radius={[0, 4, 4, 0]} />
+        <Tooltip formatter={(value) => [`${Number(value)} record`, "Jumlah"]} />
+        <Bar dataKey="jumlah" fill="#ca8a04" radius={[0, 4, 4, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );
