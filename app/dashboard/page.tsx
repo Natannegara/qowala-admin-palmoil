@@ -85,7 +85,7 @@ export default async function DashboardPage() {
       </div>
 
       {/* Ringkasan KPI ala panel Grafana + tren di sampingnya */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[400px_1fr]">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[400px_1fr]">
         <section className="overflow-hidden rounded-lg bg-slate-700">
           <div className="grid grid-cols-2 gap-px bg-slate-700">
             <div className="col-span-2 bg-slate-800 px-3 pb-1 pt-2">
@@ -146,29 +146,31 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        <section className="rounded-lg border border-gray-200 bg-white p-3">
-          <h2 className="mb-2 text-sm font-semibold text-gray-900">
-            Tren Produksi (6 Bulan Terakhir)
-          </h2>
-          <TrenProduksiChart data={trenProduksi} />
-        </section>
+        <div className="space-y-4">
+          <section className="rounded-lg border border-gray-200 bg-white p-3">
+            <h2 className="mb-2 text-sm font-semibold text-gray-900">
+              Tren Produksi (6 Bulan Terakhir)
+            </h2>
+            <TrenProduksiChart data={trenProduksi} />
+          </section>
+
+          <section className="rounded-lg border border-gray-200 bg-white p-3">
+            <h2 className="mb-2 text-sm font-semibold text-gray-900">
+              Distribusi Kualitas Buah
+            </h2>
+            {Object.keys(distribusiKualitas).length === 0 ? (
+              <p className="py-10 text-center text-sm text-gray-400">
+                Belum ada data produksi.
+              </p>
+            ) : (
+              <KualitasBuahChart data={distribusiKualitas} />
+            )}
+          </section>
+        </div>
       </div>
 
-      {/* Distribusi kualitas & produksi per blok */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section className="rounded-lg border border-gray-200 bg-white p-3">
-          <h2 className="mb-2 text-sm font-semibold text-gray-900">
-            Distribusi Kualitas Buah
-          </h2>
-          {Object.keys(distribusiKualitas).length === 0 ? (
-            <p className="py-10 text-center text-sm text-gray-400">
-              Belum ada data produksi.
-            </p>
-          ) : (
-            <KualitasBuahChart data={distribusiKualitas} />
-          )}
-        </section>
-
+      {/* Produksi per blok, tugas mendatang & aktivitas terbaru */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <section className="rounded-lg border border-gray-200 bg-white p-3">
           <h2 className="mb-2 text-sm font-semibold text-gray-900">
             Produksi per Blok
@@ -192,10 +194,7 @@ export default async function DashboardPage() {
             ))}
           </div>
         </section>
-      </div>
 
-      {/* Tugas mendatang & aktivitas terbaru */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section className="rounded-lg border border-gray-200 bg-white p-3">
           <h2 className="mb-2 text-sm font-semibold text-gray-900">
             Tugas Mendatang
