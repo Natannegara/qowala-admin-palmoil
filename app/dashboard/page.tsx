@@ -84,73 +84,78 @@ export default async function DashboardPage() {
         </p>
       </div>
 
-      {/* Ringkasan KPI ala panel Grafana */}
-      <section className="overflow-hidden rounded-lg bg-slate-700">
-        <div className="grid grid-cols-2 gap-px bg-slate-700 lg:grid-cols-4">
-          <div className="col-span-2 bg-slate-800 px-3 pb-1 pt-2 lg:col-span-4">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-slate-300">
-              Ringkasan Bulan Ini
-            </span>
-          </div>
-          <KpiStatCell
-            label="Total Produksi Bulan Ini"
-            value={
-              totalProduksiBulanIni === 0
-                ? null
-                : totalProduksiBulanIni.toLocaleString("id-ID")
-            }
-            unit="kg"
-            sparkline={trenProduksi.map((d) => d.totalKg)}
-          />
-          <KpiStatCell
-            label="Pengiriman Bulan Ini"
-            value={String(jumlahPengirimanBulanIni)}
-            caption="pengiriman tercatat"
-          />
-          <KpiStatCell
-            label="Rata-rata BJR Bulan Ini"
-            value={
-              rataRataBjr === 0
-                ? null
-                : rataRataBjr.toLocaleString("id-ID", {
-                    maximumFractionDigits: 2,
-                  })
-            }
-            unit="kg"
-            caption="per janjang"
-          />
-          <KpiStatCell
-            label="PKS Aktif"
-            value={String(jumlahPks)}
-            caption="pembeli terdaftar"
-          />
-
-          <div className="col-span-2 border-t border-slate-700/60 bg-slate-800 px-3 pb-1 pt-3 lg:col-span-4">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-slate-300">
-              Status Pengiriman
-            </span>
-            <span className="text-[11px] text-slate-500"> · seluruh waktu</span>
-          </div>
-          {PENGIRIMAN_STATUS_VALUES.map((status) => (
-            <PipelineStatCell
-              key={status}
-              label={PENGIRIMAN_STATUS_LABELS[status]}
-              value={pipelineStatus[status] ?? 0}
-              accentClassName={PIPELINE_ACCENT_CLASS[status]}
+      {/* Ringkasan KPI ala panel Grafana + tren di sampingnya */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[400px_1fr]">
+        <section className="overflow-hidden rounded-lg bg-slate-700">
+          <div className="grid grid-cols-2 gap-px bg-slate-700">
+            <div className="col-span-2 bg-slate-800 px-3 pb-1 pt-2">
+              <span className="text-[11px] font-medium uppercase tracking-wide text-slate-300">
+                Ringkasan Bulan Ini
+              </span>
+            </div>
+            <KpiStatCell
+              label="Total Produksi Bulan Ini"
+              value={
+                totalProduksiBulanIni === 0
+                  ? null
+                  : totalProduksiBulanIni.toLocaleString("id-ID")
+              }
+              unit="kg"
+              sparkline={trenProduksi.map((d) => d.totalKg)}
             />
-          ))}
-        </div>
-      </section>
+            <KpiStatCell
+              label="Pengiriman Bulan Ini"
+              value={String(jumlahPengirimanBulanIni)}
+              caption="pengiriman tercatat"
+            />
+            <KpiStatCell
+              label="Rata-rata BJR Bulan Ini"
+              value={
+                rataRataBjr === 0
+                  ? null
+                  : rataRataBjr.toLocaleString("id-ID", {
+                      maximumFractionDigits: 2,
+                    })
+              }
+              unit="kg"
+              caption="per janjang"
+            />
+            <KpiStatCell
+              label="PKS Aktif"
+              value={String(jumlahPks)}
+              caption="pembeli terdaftar"
+            />
 
-      {/* Charts */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="col-span-2 border-t border-slate-700/60 bg-slate-800 px-3 pb-1 pt-3">
+              <span className="text-[11px] font-medium uppercase tracking-wide text-slate-300">
+                Status Pengiriman
+              </span>
+              <span className="text-[11px] text-slate-500">
+                {" "}
+                · seluruh waktu
+              </span>
+            </div>
+            {PENGIRIMAN_STATUS_VALUES.map((status) => (
+              <PipelineStatCell
+                key={status}
+                label={PENGIRIMAN_STATUS_LABELS[status]}
+                value={pipelineStatus[status] ?? 0}
+                accentClassName={PIPELINE_ACCENT_CLASS[status]}
+              />
+            ))}
+          </div>
+        </section>
+
         <section className="rounded-lg border border-gray-200 bg-white p-3">
           <h2 className="mb-2 text-sm font-semibold text-gray-900">
             Tren Produksi (6 Bulan Terakhir)
           </h2>
           <TrenProduksiChart data={trenProduksi} />
         </section>
+      </div>
 
+      {/* Distribusi kualitas & produksi per blok */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section className="rounded-lg border border-gray-200 bg-white p-3">
           <h2 className="mb-2 text-sm font-semibold text-gray-900">
             Distribusi Kualitas Buah
@@ -163,10 +168,7 @@ export default async function DashboardPage() {
             <KualitasBuahChart data={distribusiKualitas} />
           )}
         </section>
-      </div>
 
-      {/* Produksi per blok, tugas mendatang & aktivitas terbaru */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <section className="rounded-lg border border-gray-200 bg-white p-3">
           <h2 className="mb-2 text-sm font-semibold text-gray-900">
             Produksi per Blok
@@ -190,7 +192,10 @@ export default async function DashboardPage() {
             ))}
           </div>
         </section>
+      </div>
 
+      {/* Tugas mendatang & aktivitas terbaru */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section className="rounded-lg border border-gray-200 bg-white p-3">
           <h2 className="mb-2 text-sm font-semibold text-gray-900">
             Tugas Mendatang
