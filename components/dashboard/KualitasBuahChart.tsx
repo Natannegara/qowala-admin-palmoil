@@ -23,7 +23,7 @@ export default function KualitasBuahChart({
   }));
 
   return (
-    <ResponsiveContainer width="100%" height={240}>
+    <ResponsiveContainer width="100%" height={160}>
       <BarChart data={chartData} layout="vertical">
         <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
         <XAxis type="number" tick={{ fontSize: 12 }} allowDecimals={false} />
