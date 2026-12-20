@@ -5,6 +5,7 @@ import { taskRepository } from "@/lib/repositories/task.repository";
 import {
   PENGIRIMAN_STATUS_LABELS,
   PENGIRIMAN_STATUS_VALUES,
+  type PengirimanStatus,
 } from "@/lib/validation/pengiriman-status";
 import TrenProduksiChart from "@/components/dashboard/TrenProduksiChart";
 import KualitasBuahChart from "@/components/dashboard/KualitasBuahChart";
@@ -83,41 +84,60 @@ export default async function DashboardPage() {
         </p>
       </div>
 
-      {/* Stat cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard
-          label="Total Produksi Bulan Ini"
-          value={formatKg(totalProduksiBulanIni)}
-        />
-        <StatCard
-          label="Pengiriman Bulan Ini"
-          value={String(jumlahPengirimanBulanIni)}
-        />
-        <StatCard
-          label="Rata-rata BJR Bulan Ini"
-          value={`${rataRataBjr.toLocaleString("id-ID", { maximumFractionDigits: 2 })} kg`}
-        />
-        <StatCard label="PKS Aktif" value={String(jumlahPks)} />
-      </div>
+      {/* Ringkasan KPI ala panel Grafana */}
+      <section className="overflow-hidden rounded-lg bg-slate-700">
+        <div className="grid grid-cols-2 gap-px bg-slate-700 lg:grid-cols-4">
+          <div className="col-span-2 bg-slate-800 px-3 pb-1 pt-2 lg:col-span-4">
+            <span className="text-[11px] font-medium uppercase tracking-wide text-slate-300">
+              Ringkasan Bulan Ini
+            </span>
+          </div>
+          <KpiStatCell
+            label="Total Produksi Bulan Ini"
+            value={
+              totalProduksiBulanIni === 0
+                ? null
+                : totalProduksiBulanIni.toLocaleString("id-ID")
+            }
+            unit="kg"
+            sparkline={trenProduksi.map((d) => d.totalKg)}
+          />
+          <KpiStatCell
+            label="Pengiriman Bulan Ini"
+            value={String(jumlahPengirimanBulanIni)}
+            caption="pengiriman tercatat"
+          />
+          <KpiStatCell
+            label="Rata-rata BJR Bulan Ini"
+            value={
+              rataRataBjr === 0
+                ? null
+                : rataRataBjr.toLocaleString("id-ID", {
+                    maximumFractionDigits: 2,
+                  })
+            }
+            unit="kg"
+            caption="per janjang"
+          />
+          <KpiStatCell
+            label="PKS Aktif"
+            value={String(jumlahPks)}
+            caption="pembeli terdaftar"
+          />
 
-      {/* Pipeline pengiriman */}
-      <section>
-        <h2 className="mb-2 text-sm font-semibold text-gray-900">
-          Pipeline Pengiriman
-        </h2>
-        <div className="grid grid-cols-4 gap-3">
+          <div className="col-span-2 border-t border-slate-700/60 bg-slate-800 px-3 pb-1 pt-3 lg:col-span-4">
+            <span className="text-[11px] font-medium uppercase tracking-wide text-slate-300">
+              Status Pengiriman
+            </span>
+            <span className="text-[11px] text-slate-500"> · seluruh waktu</span>
+          </div>
           {PENGIRIMAN_STATUS_VALUES.map((status) => (
-            <div
+            <PipelineStatCell
               key={status}
-              className="rounded-lg border border-gray-200 bg-white p-3 text-center"
-            >
-              <div className="text-xl font-semibold text-gray-900">
-                {pipelineStatus[status] ?? 0}
-              </div>
-              <div className="mt-0.5 text-xs text-gray-500">
-                {PENGIRIMAN_STATUS_LABELS[status]}
-              </div>
-            </div>
+              label={PENGIRIMAN_STATUS_LABELS[status]}
+              value={pipelineStatus[status] ?? 0}
+              accentClassName={PIPELINE_ACCENT_CLASS[status]}
+            />
           ))}
         </div>
       </section>
@@ -221,12 +241,163 @@ export default async function DashboardPage() {
   );
 }
 
-function StatCard({ label, value }: { label: string; value: string }) {
+const PIPELINE_ACCENT_CLASS: Record<PengirimanStatus, string> = {
+  terjadwal: "bg-slate-400",
+  dikirim: "bg-blue-400",
+  diterima_ditimbang: "bg-amber-400",
+  selesai: "bg-emerald-400",
+};
+
+function KpiStatCell({
+  label,
+  value,
+  unit,
+  caption,
+  sparkline,
+  emptyCaption,
+}: {
+  label: string;
+  value: string | null;
+  unit?: string;
+  caption?: string;
+  sparkline?: number[];
+  emptyCaption?: string;
+}) {
+  const isEmpty = value === null;
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-3">
-      <div className="text-xs text-gray-500">{label}</div>
-      <div className="mt-0.5 text-lg font-semibold text-gray-900">
+    <div className="flex min-h-[84px] flex-col justify-center bg-slate-800 p-3">
+      <div className="text-[11px] text-slate-300">{label}</div>
+      <div
+        className={
+          isEmpty
+            ? "mt-1 text-xl font-bold text-slate-500 lg:text-2xl"
+            : "mt-1 text-xl font-bold tabular-nums text-emerald-400 lg:text-2xl"
+        }
+      >
+        {isEmpty ? "—" : value}
+        {!isEmpty && unit && (
+          <span className="ml-1 text-sm font-medium text-slate-400">
+            {unit}
+          </span>
+        )}
+      </div>
+      {isEmpty ? (
+        <div className="mt-0.5 text-[11px] text-slate-500">
+          {emptyCaption ?? "Belum ada data bulan ini"}
+        </div>
+      ) : sparkline ? (
+        <Sparkline values={sparkline} />
+      ) : (
+        caption && (
+          <div className="mt-0.5 text-[11px] text-slate-400">{caption}</div>
+        )
+      )}
+    </div>
+  );
+}
+
+function Sparkline({ values }: { values: number[] }) {
+  if (values.length < 2) return null;
+  const max = Math.max(...values, 1);
+  const min = Math.min(...values, 0);
+  const range = max - min || 1;
+  const points = values
+    .map((v, i) => {
+      const x = (i / (values.length - 1)) * 100;
+      const y = 24 - ((v - min) / range) * 24;
+      return `${x},${y}`;
+    })
+    .join(" ");
+  return (
+    <svg
+      viewBox="0 0 100 24"
+      className="mt-1 h-5 w-20 text-emerald-400/70"
+      preserveAspectRatio="none"
+    >
+      <polyline fill="none" stroke="currentColor" strokeWidth="2" points={points} />
+    </svg>
+  );
+}
+
+function PipelineStatCell({
+  label,
+  value,
+  accentClassName,
+}: {
+  label: string;
+  value: number;
+  accentClassName: string;
+}) {
+  return (
+    <div className="min-h-[72px] bg-slate-800 p-3">
+      <div className={`mb-2 h-0.5 w-8 rounded-full ${accentClassName}`} />
+      <div className="text-xl font-bold tabular-nums text-emerald-400 lg:text-2xl">
         {value}
+      </div>
+      <div className="mt-0.5 text-[11px] text-slate-300">{label}</div>
+    </div>
+  );
+}
+
+// FASE 2 - nonaktif, menunggu konfirmasi ambang BJR dari klien
+// (lihat design/dashboard-gauge/brief.md). Disiapkan tapi belum dirender
+// di mana pun; BjrArcGauge menggantikan isi KpiStatCell BJR jika diaktifkan.
+type BjrBand = { max: number; colorHex: string; label: string };
+const BJR_SCALE_MIN = 10;
+const BJR_SCALE_MAX = 30;
+const BJR_BANDS: BjrBand[] = [
+  { max: 18, colorHex: "#f87171", label: "Kurang" },
+  { max: 21, colorHex: "#fbbf24", label: "Sedang" },
+  { max: Infinity, colorHex: "#34d399", label: "Baik" },
+];
+
+function bjrBand(value: number): BjrBand {
+  return BJR_BANDS.find((b) => value < b.max) ?? BJR_BANDS[BJR_BANDS.length - 1];
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- disiapkan untuk Fase 2
+function BjrArcGauge({ value }: { value: number }) {
+  const band = bjrBand(value);
+  const clamped = Math.min(Math.max(value, BJR_SCALE_MIN), BJR_SCALE_MAX);
+  const fraction = (clamped - BJR_SCALE_MIN) / (BJR_SCALE_MAX - BJR_SCALE_MIN);
+  const ARC_LENGTH = 157.08;
+  const dashoffset = ARC_LENGTH * (1 - fraction);
+
+  return (
+    <div>
+      <svg viewBox="0 0 120 68" className="mt-1 h-16 w-full">
+        <path
+          d="M10,60 A50,50 0 0 1 110,60"
+          fill="none"
+          stroke="#334155"
+          strokeWidth="10"
+          strokeLinecap="round"
+        />
+        <path
+          d="M10,60 A50,50 0 0 1 110,60"
+          fill="none"
+          stroke={band.colorHex}
+          strokeWidth="10"
+          strokeLinecap="round"
+          strokeDasharray={ARC_LENGTH}
+          strokeDashoffset={dashoffset}
+        />
+        <text
+          x="60"
+          y="54"
+          textAnchor="middle"
+          fill={band.colorHex}
+          style={{ fontSize: 20, fontWeight: 700 }}
+        >
+          {value.toLocaleString("id-ID", { maximumFractionDigits: 1 })}
+        </text>
+      </svg>
+      <div className="-mt-1 flex items-center justify-between text-[10px] text-slate-400">
+        <span>{BJR_SCALE_MIN} kg</span>
+        <span className="font-medium" style={{ color: band.colorHex }}>
+          {band.label}
+        </span>
+        <span>{BJR_SCALE_MAX} kg</span>
       </div>
     </div>
   );
