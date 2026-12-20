@@ -76,7 +76,7 @@ export default async function DashboardPage() {
     .slice(0, 8);
 
   return (
-    <div className="space-y-4">
+    <div className="flex h-full flex-col space-y-4">
       <div className="flex items-baseline justify-between">
         <h1 className="text-lg font-semibold text-gray-900">Dashboard</h1>
         <p className="text-xs text-gray-500">
@@ -147,19 +147,19 @@ export default async function DashboardPage() {
         </section>
 
         <div className="space-y-4">
-          <section className="rounded-lg border border-gray-200 bg-white p-3">
-            <h2 className="mb-2 text-sm font-semibold text-gray-900">
+          <section className="rounded-lg bg-slate-800 p-3">
+            <h2 className="mb-2 text-sm font-semibold text-slate-100">
               Tren Produksi (6 Bulan Terakhir)
             </h2>
             <TrenProduksiChart data={trenProduksi} />
           </section>
 
-          <section className="rounded-lg border border-gray-200 bg-white p-3">
-            <h2 className="mb-2 text-sm font-semibold text-gray-900">
+          <section className="rounded-lg bg-slate-800 p-3">
+            <h2 className="mb-2 text-sm font-semibold text-slate-100">
               Distribusi Kualitas Buah
             </h2>
             {Object.keys(distribusiKualitas).length === 0 ? (
-              <p className="py-10 text-center text-sm text-gray-400">
+              <p className="py-10 text-center text-sm text-slate-400">
                 Belum ada data produksi.
               </p>
             ) : (
@@ -170,14 +170,14 @@ export default async function DashboardPage() {
       </div>
 
       {/* Produksi per blok, tugas mendatang & aktivitas terbaru */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <section className="rounded-lg border border-gray-200 bg-white p-3">
-          <h2 className="mb-2 text-sm font-semibold text-gray-900">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-3">
+        <section className="flex flex-col rounded-lg bg-slate-800 p-3">
+          <h2 className="mb-2 text-sm font-semibold text-slate-100">
             Produksi per Blok
           </h2>
-          <div className="max-h-36 divide-y divide-gray-100 overflow-y-auto text-sm">
+          <div className="flex-1 divide-y divide-slate-700 overflow-y-auto text-sm">
             {totalPerBlok.length === 0 && (
-              <p className="py-4 text-center text-gray-400">
+              <p className="py-4 text-center text-slate-400">
                 Belum ada data produksi.
               </p>
             )}
@@ -186,8 +186,8 @@ export default async function DashboardPage() {
                 key={b.blok}
                 className="flex items-center justify-between py-1.5"
               >
-                <span className="text-gray-700">{b.blok}</span>
-                <span className="font-medium text-gray-900">
+                <span className="text-slate-300">{b.blok}</span>
+                <span className="font-medium tabular-nums text-emerald-400">
                   {formatKg(b.totalKg)}
                 </span>
               </div>
@@ -195,20 +195,20 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        <section className="rounded-lg border border-gray-200 bg-white p-3">
-          <h2 className="mb-2 text-sm font-semibold text-gray-900">
+        <section className="flex flex-col rounded-lg bg-slate-800 p-3">
+          <h2 className="mb-2 text-sm font-semibold text-slate-100">
             Tugas Mendatang
           </h2>
-          <div className="max-h-36 divide-y divide-gray-100 overflow-y-auto text-sm">
+          <div className="flex-1 divide-y divide-slate-700 overflow-y-auto text-sm">
             {tugasMendatang.length === 0 && (
-              <p className="py-4 text-center text-gray-400">
+              <p className="py-4 text-center text-slate-400">
                 Tidak ada tugas yang mendatang.
               </p>
             )}
             {tugasMendatang.map((t) => (
               <div key={t.id} className="py-1.5">
-                <div className="font-medium text-gray-900">{t.judul}</div>
-                <div className="text-xs text-gray-500">
+                <div className="font-medium text-slate-100">{t.judul}</div>
+                <div className="text-xs text-slate-400">
                   {t.dueDate
                     ? new Intl.DateTimeFormat("id-ID", {
                         dateStyle: "medium",
@@ -220,20 +220,20 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        <section className="rounded-lg border border-gray-200 bg-white p-3">
-          <h2 className="mb-2 text-sm font-semibold text-gray-900">
+        <section className="flex flex-col rounded-lg bg-slate-800 p-3">
+          <h2 className="mb-2 text-sm font-semibold text-slate-100">
             Aktivitas Terbaru
           </h2>
-          <ul className="max-h-36 space-y-1.5 overflow-y-auto text-sm">
+          <ul className="flex-1 space-y-1.5 overflow-y-auto text-sm">
             {aktivitas.length === 0 && (
-              <li className="py-4 text-center text-gray-400">
+              <li className="py-4 text-center text-slate-400">
                 Belum ada aktivitas.
               </li>
             )}
             {aktivitas.map((a) => (
               <li key={a.id} className="flex justify-between gap-3">
-                <span className="truncate text-gray-700">{a.teks}</span>
-                <span className="whitespace-nowrap text-xs text-gray-400">
+                <span className="truncate text-slate-300">{a.teks}</span>
+                <span className="whitespace-nowrap text-xs text-slate-500">
                   {formatTanggalSingkat(a.tanggal)}
                 </span>
               </li>

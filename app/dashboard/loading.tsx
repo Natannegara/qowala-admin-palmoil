@@ -9,10 +9,10 @@ function KpiSkeletonCell() {
 
 export default function DashboardLoading() {
   return (
-    <div className="space-y-4">
+    <div className="flex h-full flex-col space-y-4">
       <div className="h-5 w-24 animate-pulse rounded bg-gray-200" />
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[400px_1fr]">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[400px_1fr]">
         <section className="overflow-hidden rounded-lg bg-slate-700">
           <div className="grid grid-cols-2 gap-px bg-slate-700">
             <div className="col-span-2 bg-slate-800 px-3 pb-1 pt-2">
@@ -35,17 +35,16 @@ export default function DashboardLoading() {
           </div>
         </section>
 
-        <div className="h-[200px] animate-pulse rounded-lg border border-gray-200 bg-gray-100" />
+        <div className="space-y-4">
+          <div className="h-[180px] animate-pulse rounded-lg bg-slate-800" />
+          <div className="h-[180px] animate-pulse rounded-lg bg-slate-800" />
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="h-[200px] animate-pulse rounded-lg border border-gray-200 bg-gray-100" />
-        <div className="h-[200px] animate-pulse rounded-lg border border-gray-200 bg-gray-100" />
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="h-36 animate-pulse rounded-lg border border-gray-200 bg-gray-100" />
-        <div className="h-36 animate-pulse rounded-lg border border-gray-200 bg-gray-100" />
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="min-h-[120px] animate-pulse rounded-lg bg-slate-800" />
+        <div className="min-h-[120px] animate-pulse rounded-lg bg-slate-800" />
+        <div className="min-h-[120px] animate-pulse rounded-lg bg-slate-800" />
       </div>
     </div>
   );
